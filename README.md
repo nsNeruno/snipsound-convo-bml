@@ -1,6 +1,6 @@
 # SnipSound Conversation Picker
 
-Reads your interview questions and answers aloud on [SnipSound](https://snipsound.com/tools/text-to-speech/?lang=ja#v=st3_ja_M1), with one voice for questions and another for answers.
+Reads your questions and answers aloud on [SnipSound](https://snipsound.com/tools/text-to-speech/?lang=ja#v=st3_ja_M1), with one voice for questions and another for answers.
 
 > **Note:** This has only been tested with Japanese text and SnipSound's Japanese voices so far. Other languages would need different voice IDs in `kaiwa-picker.js`, and haven't been tried.
 
@@ -31,7 +31,7 @@ The first run downloads SnipSound's voice model, about 105 MB. The browser norma
 
 | File | Purpose |
 |---|---|
-| `Japanese_Interview_Kaiwa_Dataset.json` / `.csv` | Your questions and answers. Both hold the same data; use either. |
+| `template.json` / `template.csv` | Example dataset with made-up content. Copy either one and replace the text with your own. |
 | `kaiwa-picker.js` | The source code of the picker. |
 | `build.mjs` | Turns the source into the bookmarklet. |
 | `install.html` | Generated install page. Don't edit it by hand. |
@@ -121,7 +121,7 @@ Q01-F01,Q01,Hobbies,any,いつ始めましたか。,三年前に始めました�
 Run this in the project folder, with your own file name at the end:
 
 ```bash
-node -e 'const s=require("./kaiwa-picker.js").parseDataset(require("fs").readFileSync(process.argv[1],"utf8"));console.log(s.length+" sets, "+s.reduce((n,x)=>n+x.followUps.length,0)+" follow-ups")' "Japanese_Interview_Kaiwa_Dataset.csv"
+node -e 'const s=require("./kaiwa-picker.js").parseDataset(require("fs").readFileSync(process.argv[1],"utf8"));console.log(s.length+" sets, "+s.reduce((n,x)=>n+x.followUps.length,0)+" follow-ups")' "template.csv"
 ```
 
 It prints the number of sets and follow-ups, or an error if the file can't be loaded. If there are fewer follow-ups than you expect, check their `parent_id`.
