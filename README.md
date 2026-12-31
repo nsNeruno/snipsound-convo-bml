@@ -134,7 +134,7 @@ It prints the number of sets and follow-ups, or an error if the file can't be lo
  dataset file (.json / .csv)
         │  parseDataset()   same structure from either format
         ▼
- 24 sets: main question + follow-ups
+ sets: main question + follow-ups
         │  rowsFor()        choose answers, set default ticks, flag blanks
         ▼
  ticked rows
