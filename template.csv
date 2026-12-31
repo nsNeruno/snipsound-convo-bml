@@ -1,0 +1,8 @@
+﻿id,parent_id,topic,after_variant,question,answer_summary,answer_detailed,is_template,review_required,notes
+Q01,,Self-introduction,,簡単に自己紹介をお願いします。,山田太郎と申します。株式会社サンプルでデザイナーとして働いています。よろしくお願いいたします。,山田太郎と申します。株式会社サンプルで、三年前からデザイナーとして働いています。主に、お店や学校のホームページを作っています。見やすくて使いやすいデザインを大切にしています。本日はよろしくお願いいたします。,false,false,
+Q01-F01,Q01,Self-introduction,summary,デザイナーになったきっかけは何ですか。,学生のとき、友達のお店のホームページを作ったことがきっかけです。とても喜んでもらえたので、この仕事をしたいと思いました。,,false,false,
+Q01-F02,Q01,Self-introduction,detailed,仕事で大切にしていることは何ですか。,お客様の話をよく聞くことです。最初に目的を確認してから、デザインを考えます。,,false,false,
+Q02,,Weekend activities,,休日はどのように過ごしますか。,休日は、公園を散歩したり、写真を撮ったりします。天気が悪い日は、家で本を読みます。,,false,false,
+Q02-F01,Q02,Weekend activities,any,どんな写真を撮りますか。,花や古い建物の写真をよく撮ります。季節によって景色が変わるので、同じ場所でも楽しめます。,,false,true,Example reminder: replace this with your own hobby.
+Q03,,Fill-in example,,将来の目標は何ですか。,将来は、（なりたいもの）になりたいです。そのために、今は（していること）をしています。,,true,true,"Replace every （…） with your own words, then set is_template to false."
+Q03-F01,Q03,Fill-in example,any,その目標のために、次に何をしますか。,まず、［次にすること］をしたいと思います。,,true,true,"Replace every ［…］ with your own words, then set is_template to false."

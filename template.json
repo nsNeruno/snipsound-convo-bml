@@ -1,0 +1,86 @@
+[
+  {
+    "id": "Q01",
+    "parent_id": null,
+    "topic": "Self-introduction",
+    "after_variant": null,
+    "question": "簡単に自己紹介をお願いします。",
+    "answer_summary": "山田太郎と申します。株式会社サンプルでデザイナーとして働いています。よろしくお願いいたします。",
+    "answer_detailed": "山田太郎と申します。株式会社サンプルで、三年前からデザイナーとして働いています。主に、お店や学校のホームページを作っています。見やすくて使いやすいデザインを大切にしています。本日はよろしくお願いいたします。",
+    "is_template": false,
+    "review_required": false,
+    "notes": null
+  },
+  {
+    "id": "Q01-F01",
+    "parent_id": "Q01",
+    "topic": "Self-introduction",
+    "after_variant": "summary",
+    "question": "デザイナーになったきっかけは何ですか。",
+    "answer_summary": "学生のとき、友達のお店のホームページを作ったことがきっかけです。とても喜んでもらえたので、この仕事をしたいと思いました。",
+    "answer_detailed": null,
+    "is_template": false,
+    "review_required": false,
+    "notes": null
+  },
+  {
+    "id": "Q01-F02",
+    "parent_id": "Q01",
+    "topic": "Self-introduction",
+    "after_variant": "detailed",
+    "question": "仕事で大切にしていることは何ですか。",
+    "answer_summary": "お客様の話をよく聞くことです。最初に目的を確認してから、デザインを考えます。",
+    "answer_detailed": null,
+    "is_template": false,
+    "review_required": false,
+    "notes": null
+  },
+  {
+    "id": "Q02",
+    "parent_id": null,
+    "topic": "Weekend activities",
+    "after_variant": null,
+    "question": "休日はどのように過ごしますか。",
+    "answer_summary": "休日は、公園を散歩したり、写真を撮ったりします。天気が悪い日は、家で本を読みます。",
+    "answer_detailed": null,
+    "is_template": false,
+    "review_required": false,
+    "notes": null
+  },
+  {
+    "id": "Q02-F01",
+    "parent_id": "Q02",
+    "topic": "Weekend activities",
+    "after_variant": "any",
+    "question": "どんな写真を撮りますか。",
+    "answer_summary": "花や古い建物の写真をよく撮ります。季節によって景色が変わるので、同じ場所でも楽しめます。",
+    "answer_detailed": null,
+    "is_template": false,
+    "review_required": true,
+    "notes": "Example reminder: replace this with your own hobby."
+  },
+  {
+    "id": "Q03",
+    "parent_id": null,
+    "topic": "Fill-in example",
+    "after_variant": null,
+    "question": "将来の目標は何ですか。",
+    "answer_summary": "将来は、（なりたいもの）になりたいです。そのために、今は（していること）をしています。",
+    "answer_detailed": null,
+    "is_template": true,
+    "review_required": true,
+    "notes": "Replace every （…） with your own words, then set is_template to false."
+  },
+  {
+    "id": "Q03-F01",
+    "parent_id": "Q03",
+    "topic": "Fill-in example",
+    "after_variant": "any",
+    "question": "その目標のために、次に何をしますか。",
+    "answer_summary": "まず、［次にすること］をしたいと思います。",
+    "answer_detailed": null,
+    "is_template": true,
+    "review_required": true,
+    "notes": "Replace every ［…］ with your own words, then set is_template to false."
+  }
+]
