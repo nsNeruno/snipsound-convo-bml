@@ -2,7 +2,7 @@
 
 Reads your questions and answers aloud on [SnipSound](https://snipsound.com/tools/text-to-speech/?lang=ja#v=st3_ja_M1), with one voice for questions and another for answers.
 
-> **Note:** This has only been tested with Japanese text and SnipSound's Japanese voices so far. Other languages would need different voice IDs in `kaiwa-picker.js`, and haven't been tried.
+> **Note:** This has only been tested with Japanese text and SnipSound's Japanese voices so far. Other languages would need different voice IDs in `kaiwa-picker.js` (and `kaiwa-mobile.js` for phones), and haven't been tried.
 
 ## Summary
 
@@ -15,13 +15,30 @@ The picker is a **bookmarklet**: a browser bookmark that runs a small script ins
 
 SnipSound generates the speech and joins it into one clip. The picker only prepares the script, assigns the voices and starts the run.
 
-### Using it
+### On a computer
 
-1. Open `install.html` in Chrome and drag the **会話 Kaiwa** button to the bookmarks bar (once only).
-2. Click the bookmark. If you are not on SnipSound, it takes you there; click it again once the page loads.
-3. Press **Open dataset…** and choose the JSON or CSV file. Chrome remembers it, though it may ask you to press **Reopen**.
-4. Choose a set, then **Summary answer** or **Detailed answer**. Tick or untick rows as you like.
-5. Press **Generate**, then use SnipSound's player and download button.
+**Install (once)**
+
+1. Copy this whole line. On GitHub, use the copy button in the corner of the box.
+
+<!-- desktop snippet -->
+```js
+javascript:(()=>{const e={Q:"st3_ja_M1",A:"st3_ja_M4"},t="https://snipsound.com/tools/text-to-speech/?lang=ja%23v="+e.Q,n="kaiwa-picker",o=(e,t)=>/\uff3b[^\uff3d]*\uff3d/.test(t)||e.template&&/\uff08[^\uff09]*\uff09/.test(t);if("snipsound.com"!==location.hostname||!location.pathname.startsWith("/tools/text-to-speech"))return void(location.href=t);const a=document.getElementById(n);if(a)return void a.remove();const i=e=>new Promise((t=>setTimeout(t,e)));function s(){const e=window.__ttsConv,t=document.getElementById("cvScript"),n=document.getElementById("go");if(!(e&&e.cast&&t&&n))throw new Error("SnipSound\u2019s Conversation mode was not found. The site may have changed.");if(e.running)throw new Error("SnipSound is still generating. Wait for it to finish or press Stop.");return{conv:e,box:t,go:n}}function r(t){const{conv:n,box:o}=s();n.conv||n.setMode("conv"),o.value=(e=>e.flatMap((e=>[["Q",e.item.question],["A",e.answer]])).map((([e,t])=>e+": "+t.replace(/\s*\n\s*/g," ").trim())).join("\n"))(t),o.dispatchEvent(new Event("input",{bubbles:!0})),n.render(),Object.assign(n.cast,e),n.render()}const l=(e,t)=>new Promise(((o,a)=>{const i=indexedDB.open(n,1);i.onupgradeneeded=()=>i.result.createObjectStore("kv"),i.onerror=()=>a(i.error),i.onsuccess=()=>{const n=t(i.result.transaction("kv",e).objectStore("kv"));n.onsuccess=()=>{o(n.result),i.result.close()},n.onerror=()=>{a(n.error),i.result.close()}}})),c=e=>l("readwrite",(t=>t.put(e,"file"))).catch((()=>{})),d=(e,t={},...n)=>{const o=Object.assign(document.createElement(e),t);return o.append(...n.filter((e=>null!=e))),o},p=d("div",{id:n,className:"ph-no-capture"}),u=p.attachShadow({mode:"open"});u.append(d("style",{textContent:':host{all:initial;position:fixed;top:84px;right:16px;z-index:2147483000;width:400px;max-width:calc(100vw - 32px)}*{box-sizing:border-box;font-family:Inter,-apple-system,"Hiragino Sans",sans-serif}.p{background:%2314141f;color:%23f0f0f5;border:1px solid %233a3a52;border-radius:14px;box-shadow:0 16px 48px %23000a;overflow:hidden;font-size:13px;line-height:1.5}header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:%231e1e2e}header b{flex:1;font-size:14px}button,select{font-size:13px;color:inherit;background:%2326263a;border:1px solid %233a3a52;border-radius:8px;padding:7px 10px;cursor:pointer}button:hover:not(:disabled){border-color:%237c6fff} button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid %239184ff;outline-offset:1px}.go{background:%236558e8;border-color:%236558e8;font-weight:600}main{padding:12px;display:grid;gap:10px} .r{display:flex;gap:8px;align-items:center} .r>.g{flex:1;min-width:0}.seg button[aria-pressed=true]{background:%236558e8;border-color:%236558e8}.list{max-height:min(46vh,420px);overflow:auto;display:grid;gap:6px}label.i{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;padding:8px;border:1px solid %232c2c40;border-radius:8px;cursor:pointer}label.i:has(:checked){border-color:%237c6fff;background:%231b1a30}.q{font-weight:600} .a{grid-column:2;color:%23b4b4c8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.n{grid-column:2;color:%23ffc46b;font-size:12px} .dim{color:%23a0a0b8;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}footer{padding:8px 12px;border-top:1px solid %232c2c40;color:%23b4b4c8;font-size:12px} footer.e{color:%23ff9b9b}main,main>div,.list{grid-template-columns:minmax(0,1fr)}@media (max-width:600px){:host{top:8px;right:8px;width:calc(100vw - 16px);max-width:none}button,select{min-height:44px;min-width:44px} select{font-size:16px}.list{max-height:max(120px,calc(100dvh - 360px))}}.min main{display:none} [hidden]{display:none!important}'}));const m={sets:null,index:0,variant:"summary",rows:[],handle:null,file:"",busy:!1},x=d("footer",{role:"status"}),f=(e,t=!1)=>{x.textContent=e,x.className=t?"e":""},g=e=>async(...t)=>{try{await e(...t)}catch(e){"AbortError"!==e.name&&f(e.message,!0)}},h=d("button",{textContent:"\u2013",title:"Minimise",onclick:()=>w(!q.classList.contains("min"))}),w=e=>{q.classList.toggle("min",e),h.textContent=e?"+":"\u2013",h.title=e?"Expand":"Minimise"},b=d("span",{className:"dim g",textContent:"CSV or JSON dataset"}),v=d("input",{type:"file",accept:".json,.csv",hidden:!0,onchange:g((async()=>{v.files[0]&&await M(v.files[0]),v.value=""}))}),y=d("button",{textContent:"Open dataset\u2026",onclick:g(D)}),k=d("select",{className:"g",ariaLabel:"Question set",onchange:()=>{m.index=k.selectedIndex,F()}}),C=e=>()=>{m.index=(m.index+e+m.sets.length)%25m.sets.length,F()},S=(e,t)=>d("button",{textContent:t,onclick:()=>{m.variant=e,F()}}),N={summary:S("summary","Summary answer"),detailed:S("detailed","Detailed answer")},E=d("div",{className:"list"}),j=d("button",{textContent:"Fill in only",onclick:g((()=>{r(P()),f("Filled in. Press \u201cGenerate the conversation\u201d when ready.")}))}),_=d("button",{className:"go g",onclick:g((async()=>{m.busy=!0,z(),w(!0);try{await async function(e,t){r(e);const{conv:n,go:o}=s(),a=2*e.length;if(!await async function(){for(const e=Date.now()+15e3;Date.now()<e;await i(100))if(!o.disabled)return!0;return!1}())throw new Error("SnipSound\u2019s Generate button stayed disabled.");o.click(),t("Starting\u2026");for(let e=0;!n.running;await i(50))if(document.getElementById("dlconf"))e=0,t("Answer SnipSound\u2019s first-time setup prompt to continue.");else if(++e>100)throw new Error("Generation did not start.");for(;n.running;)t("Generating line "+Math.min(n.raws.length+1,a)+" of "+a+"\u2026"),await i(300);if(n.raws.length<a)throw new Error("Stopped after "+n.raws.length+" of "+a+" lines.");t("Done, "+a+" lines. Use SnipSound\u2019s player and Download button.")}(P(),f)}finally{m.busy=!1,z()}}))}),O=d("div",{hidden:!0,style:"display:grid;gap:10px"},d("div",{className:"r"},d("button",{textContent:"\u2039",title:"Previous set",onclick:C(-1)}),k,d("button",{textContent:"\u203a",title:"Next set",onclick:C(1)})),d("div",{className:"r seg"},N.summary,N.detailed),E,d("div",{className:"r"},j,_)),q=d("div",{className:"p",role:"region",ariaLabel:"Kaiwa picker"},d("header",{},d("b",{textContent:"\u4f1a\u8a71 Kaiwa picker"}),h,d("button",{textContent:"\u2715",title:"Close",onclick:()=>p.remove()})),d("main",{},d("div",{className:"r"},y,b,v),O),x);u.append(q),document.body.append(p);const P=()=>m.rows.filter((e=>e.on));function z(){const e=P().length;j.disabled=_.disabled=!e||m.busy,_.textContent=e?"Generate "+e+" Q&A":"Nothing ticked"}function F(){const e=m.sets[m.index];k.selectedIndex=m.index,N.detailed.disabled=!e.main.detailed;const t=e.main.detailed?m.variant:"summary";for(const e in N)N[e].ariaPressed=String(e===t);m.rows=function(e,t){const n=(e,t,n)=>{const a=o(e,t);return{item:e,answer:t,blank:a,on:n&&!a}};return[n(e.main,e.main[t]||e.main.summary,!0),...e.followUps.map((e=>n(e,e.summary,"any"===e.variant||e.variant===t)))]}(e,t),E.replaceChildren(...m.rows.map((e=>d("label",{className:"i"},d("input",{type:"checkbox",checked:e.on,onchange:t=>{e.on=t.target.checked,z()}}),d("span",{className:"q",lang:"ja",textContent:e.item.question}),d("span",{className:"a",lang:"ja",textContent:e.answer}),e.blank?d("span",{className:"n",textContent:"\u270e Has blanks to fill in; they would be read aloud."}):e.item.review&&e.item.notes?d("span",{className:"n",textContent:"\u26a0 "+e.item.notes}):null)))),E.scrollTop=0,z()}async function M(t){const n=function(e){e=e.replace(/^\uFEFF/,"");const t=/^\s*\[/.test(e)?JSON.parse(e):function(e){const t=[];let n=[],o="",a=!1;for(let i=0;i<e.length;i++){const s=e[i];a?'"'!==s?o+=s:'"'===e[i+1]?(o+='"',i++):a=!1:'"'===s?a=!0:","===s?(n.push(o),o=""):"\n"===s?(n.push(o),t.push(n),n=[],o=""):"\r"!==s&&(o+=s)}(o||n.length)&&(n.push(o),t.push(n));const[i,...s]=t.filter((e=>e.some(Boolean)));return s.map((e=>Object.fromEntries(i.map(((t,n)=>[t,e[n]??""])))))}(e),n=t.map((e=>({id:e.id,parent:e.parent_id||null,topic:e.topic,variant:e.after_variant||null,question:e.question,summary:e.answer_summary||null,detailed:e.answer_detailed||null,template:"true"===String(e.is_template).toLowerCase(),review:"true"===String(e.review_required).toLowerCase(),notes:e.notes||null})));if(!n.length||n.some((e=>!e.id||!e.question||!e.summary)))throw new Error("This file does not look like the interview dataset.");return n.filter((e=>!e.parent)).map((e=>({main:e,followUps:n.filter((t=>t.parent===e.id))})))}(await t.text());Object.assign(m,{sets:n,file:t.name,index:Math.min(m.index,n.length-1)}),k.replaceChildren(...n.map((e=>d("option",{textContent:e.main.id+" \xb7 "+e.main.topic})))),b.textContent=t.name,y.textContent="Change\u2026",y.onclick=g(D),O.hidden=!1,F();const o=e=>window.__ttsEdit?.voiceMeta?.(e)?.nm||e;f(n.length+" sets loaded. Questions: "+o(e.Q)+", answers: "+o(e.A)+".")}async function D(){if(!window.showOpenFilePicker)return void v.click();const[e]=await showOpenFilePicker({types:[{description:"Dataset",accept:{"application/json":[".json"],"text/csv":[".csv"]}}]});await M(await e.getFile()),await c(e)}f("Open your dataset to begin."),g((async()=>{const e=await l("readonly",(e=>e.get("file"))).catch((()=>null));if(!e)return;const t=async()=>M(await e.getFile());"granted"!==await e.queryPermission({mode:"read"})?(b.textContent=e.name,y.textContent="Reopen",y.onclick=g((async()=>{"granted"===await e.requestPermission({mode:"read"})?await t():await D()})),f("Press Reopen to load "+e.name+" again.")):await t()}))()})()
+```
+
+2. In Chrome, open `chrome://bookmarks` and select **Bookmarks Bar** on the left.
+3. Click **⋮** at the top right of that page, then **Add new bookmark**.
+4. Enter a name, such as `ConvoPicker`, paste the line into **URL**, and save.
+5. If the bookmarks bar is hidden, press **⌘ Shift B** (Mac) or **Ctrl Shift B** (Windows).
+
+If you downloaded this project, you can instead open `install.html` and drag its button to the bookmarks bar.
+
+**Use**
+
+1. Click the bookmark. If you are not on SnipSound, it takes you there; click it again once the page loads.
+2. Press **Open dataset…** and choose the JSON or CSV file. Chrome remembers it, though it may ask you to press **Reopen**.
+3. Choose a set, then **Summary answer** or **Detailed answer**. Tick or untick rows as you like.
+4. Press **Generate**, then use SnipSound's player and download button.
 
 **Fill in only** prepares the script without starting it. Clicking the bookmark again closes the panel.
 
@@ -29,7 +46,7 @@ The first run downloads SnipSound's voice model, about 105 MB. The browser norma
 
 ### On an Android phone
 
-Phones have no bookmarks bar to drag onto, so you paste a one-line script into a bookmark instead. It is a smaller version of the picker with the same dataset format and voices. You don't need `install.html`.
+Phones need their own line, because Chrome on Android cuts off long bookmarks. It is a smaller version of the picker with the same dataset format and voices.
 
 **Install (once)**
 
@@ -63,10 +80,9 @@ The phone version asks for the file each time and has no **Fill in only** button
 |---|---|
 | `template.json` / `template.csv` | Example dataset with made-up content. Copy either one and replace the text with your own. |
 | `kaiwa-picker.js` | The source code of the picker. |
-| `build.mjs` | Turns the source into the bookmarklet. |
-| `install.html` | Generated install page. Don't edit it by hand. |
 | `kaiwa-mobile.js` | The source code of the phone version. |
-| `build-mobile.mjs` | Minifies the phone version and updates the line in this README. |
+| `build.mjs` | Minifies both into one-line bookmarklets and updates this README and `install.html`. |
+| `install.html` | Generated install page with a button to drag. Don't edit it by hand. |
 
 ## Dataset format
 
@@ -235,17 +251,17 @@ Browsers without this API get a normal file chooser, and the file must be chosen
 
 The panel sits in a shadow DOM, so its styles and SnipSound's do not affect each other. Dataset text is inserted as plain text, never as HTML.
 
-### 7. Building the bookmarklet
+### 7. Building the bookmarklets
 
-`build.mjs` URL-encodes `kaiwa-picker.js` into a `javascript:` link and writes `install.html`. It has no dependencies beyond Node.js. The dataset is not included in the bookmarklet.
+`build.mjs` minifies `kaiwa-picker.js` and `kaiwa-mobile.js` into one `javascript:` line each. It writes both lines into this README, and the desktop one into `install.html`. It uses [terser](https://terser.org), which `npx` downloads if needed. The dataset is not included in either line.
 
-To change the voices, edit this line in `kaiwa-picker.js`:
+To change the voices, edit this line in both source files:
 
 ```js
 const VOICES = { Q: 'st3_ja_M1', A: 'st3_ja_M4' };
 ```
 
-Then rebuild, and replace the old bookmark with the new button from `install.html`:
+Then rebuild, and replace the address in your bookmark with the new line:
 
 ```bash
 node build.mjs
@@ -253,15 +269,9 @@ node build.mjs
 
 ### 8. The phone version
 
-Chrome on Android keeps only the first 5,000 characters of an address pasted into a bookmark. The full picker is longer than that even when minified, so `kaiwa-mobile.js` is a separate, smaller script. It leaves out the remembered file, the minimise button and **Fill in only**.
+Chrome on Android keeps only the first 5,000 characters of an address pasted into a bookmark. The full picker is longer than that even when minified, so `kaiwa-mobile.js` is a separate, smaller script. It leaves out the remembered file, the minimise button and **Fill in only**. The build stops if it grows too long.
 
-After changing it, run this to rebuild the line in this README. It uses [terser](https://terser.org), which `npx` downloads if needed, and stops if the result is too long:
-
-```bash
-node build-mobile.mjs
-```
-
-If you change the voices or the dataset rules, change them in both scripts.
+If you change the dataset rules, change them in both scripts.
 
 ### Why a bookmarklet
 
