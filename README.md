@@ -1,6 +1,8 @@
-# 会話 Kaiwa picker
+# SnipSound Conversation Picker
 
 Reads your interview questions and answers aloud on [SnipSound](https://snipsound.com/tools/text-to-speech/?lang=ja#v=st3_ja_M1), with one voice for questions and another for answers.
+
+> **Note:** This has only been tested with Japanese text and SnipSound's Japanese voices so far. Other languages would need different voice IDs in `kaiwa-picker.js`, and haven't been tried.
 
 ## Summary
 
