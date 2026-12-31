@@ -27,6 +27,36 @@ SnipSound generates the speech and joins it into one clip. The picker only prepa
 
 The first run downloads SnipSound's voice model, about 105 MB. The browser normally keeps it for later runs.
 
+### On an Android phone
+
+Phones have no bookmarks bar to drag onto, so you paste a one-line script into a bookmark instead. It is a smaller version of the picker with the same dataset format and voices. You don't need `install.html`.
+
+**Install (once)**
+
+1. Copy this whole line. On GitHub, tap the copy button in the corner of the box.
+
+<!-- phone snippet -->
+```js
+javascript:(()=>{const e={Q:"st3_ja_M1",A:"st3_ja_M4"},t=e=>"true"===String(e).toLowerCase(),n=e=>document.getElementById(e);if("snipsound.com"!==location.hostname||!location.pathname.startsWith("/tools/text-to-speech"))return void(location.href="https://snipsound.com/tools/text-to-speech/?lang=ja");if(n("kaiwa-picker"))return void n("kaiwa-picker").remove();const a=(e,t,...n)=>{const a=Object.assign(document.createElement(e),t);return a.append(...n),a},o=e=>new Promise((t=>setTimeout(t,e)));let i,r=[];const s=a("p",{role:"status",textContent:"Choose your CSV or JSON dataset."}),l=e=>{s.textContent=e},d=e=>async()=>{try{await e()}catch(e){l("\u26a0 "+e.message)}},c=a("div",{className:"l"}),p=()=>{const e=i[h.selectedIndex],n=!!e[0].answer_detailed;u.disabled=!n,r=((e,n)=>e.map(((e,a)=>{const o=!a&&n&&e.answer_detailed||e.answer_summary,i=/\uff3b[^\uff3d]*\uff3d/.test(o)||t(e.is_template)&&/\uff08[^\uff09]*\uff09/.test(o);return{item:e,answer:o,blank:i,on:!(a&&"any"!==e.after_variant&&e.after_variant!==(n?"detailed":"summary")||i)}})))(e,n&&u.selectedIndex),c.replaceChildren(...r.map((e=>a("label",{},a("input",{type:"checkbox",checked:e.on,onchange:t=>{e.on=t.target.checked}}),a("b",{textContent:e.item.question}),a("br",{}),e.answer,a("i",{textContent:(e.blank?" \u270e Has blanks to fill in.":"")+(t(e.item.review_required)&&e.item.notes?" \u26a0 "+e.item.notes:"")})))))},h=a("select",{ariaLabel:"Question set",onchange:p}),u=a("select",{ariaLabel:"Answer length",onchange:p},a("option",{textContent:"Summary answer"}),a("option",{textContent:"Detailed answer"})),f=a("input",{type:"file",accept:".json,.csv",ariaLabel:"Dataset file",onchange:d((async()=>{i=function(e){e=e.replace(/^\uFEFF/,"");const t=/^\s*\[/.test(e)?JSON.parse(e):function(e){const t=[];let n=[],a="",o=!1;for(let i=0;i<e.length;i++){const r=e[i];o?'"'!==r?a+=r:'"'===e[i+1]?(a+='"',i++):o=!1:'"'===r?o=!0:","===r?(n.push(a),a=""):"\n"===r?(n.push(a),t.push(n),n=[],a=""):"\r"!==r&&(a+=r)}(a||n.length)&&(n.push(a),t.push(n));const[i,...r]=t.filter((e=>e.some(Boolean)));return r.map((e=>Object.fromEntries(i.map(((t,n)=>[t,e[n]])))))}(e);if(!t.length||t.some((e=>!e.id||!e.question||!e.answer_summary)))throw Error("Not a valid dataset file.");return t.filter((e=>!e.parent_id)).map((e=>[e,...t.filter((t=>t.parent_id===e.id))]))}(await f.files[0].text()),h.replaceChildren(...i.map((([e])=>a("option",{textContent:e.id+" \xb7 "+e.topic})))),g.hidden=!1,p(),l(i.length+" sets loaded.")}))}),m=a("button",{textContent:"Generate",onclick:d((async()=>{const t=window.__ttsConv,a=n("cvScript"),i=n("go"),s=r.filter((e=>e.on)),d=2*s.length;if(!t?.cast||!a||!i)throw Error("Conversation mode was not found. The site may have changed.");if(t.running)throw Error("SnipSound is still generating.");if(!d)throw Error("Tick at least one question.");t.conv||t.setMode("conv"),a.value=(e=>e.flatMap((e=>["Q: "+e.item.question,"A: "+e.answer])).map((e=>e.replace(/\s*\n\s*/g," ").trim())).join("\n"))(s),a.dispatchEvent(new Event("input",{bubbles:!0})),t.render(),Object.assign(t.cast,e),t.render(),g.hidden=!0;try{for(let e=0;i.disabled&&e<150;e++)await o(100);i.click();for(let e=0;!t.running;await o(50))if(n("dlconf"))e=0,l("Answer the setup prompt on the page.");else if(++e>100)throw Error("Generation did not start.");for(;t.running;await o(300))l("Generating line "+Math.min(t.raws.length+1,d)+" of "+d);if(t.raws.length<d)throw Error("Stopped after "+t.raws.length+" of "+d+" lines.");l("Done, "+d+" lines. Use the player on the page.")}finally{g.hidden=!1}}))}),g=a("div",{hidden:!0},h,u,c,m),w=a("div",{id:"kaiwa-picker",className:"ph-no-capture"});w.attachShadow({mode:"open"}).append(a("style",{textContent:":host{all:initial;position:fixed;inset:8px 8px auto;z-index:2147483000;padding:12px!important;border-radius:14px;background:rgb(20 20 31);color:white;font:14px/1.5 sans-serif;box-shadow:0 8px 40px black;color-scheme:dark}select,button,input[type=file]{display:block;width:calc(100vw - 40px);min-height:44px;margin:0 0 8px;font-size:16px}button{border:0;border-radius:8px;background:rgb(101 88 232);color:white}header{display:flex}header b{flex:1}header button{width:44px;background:none}.l{max-height:40vh;overflow:auto}label{display:block;padding:8px 0}i{color:orange}p{margin:0}[hidden]{display:none}"}),a("header",{},a("b",{textContent:"Conversation picker"}),a("button",{textContent:"\u2715",ariaLabel:"Close",onclick:()=>w.remove()})),f,g,s),document.body.append(w)})()
+```
+
+2. In Chrome, open any page and tap **⋮**, then **☆**, to bookmark it.
+3. Open that bookmark for editing: **⋮** → **Bookmarks**, find it, then its own **⋮** → **Edit**.
+4. Change **Name** to something you'll remember, such as `ConvoPicker`.
+5. Clear **URL**, paste the line you copied, and go back to save.
+
+**Use**
+
+1. Copy your CSV or JSON dataset to the phone, for example into Downloads.
+2. Open [SnipSound](https://snipsound.com/tools/text-to-speech/?lang=ja#v=st3_ja_M1) in Chrome.
+3. Tap the address bar, type the bookmark's name, and tap the suggestion with the **☆** icon. You may need to scroll past search suggestions. Tapping it in the Bookmarks list does nothing.
+4. Tap **Choose File** and pick your dataset, then choose a set and an answer length.
+5. Tap **Generate** and stay in that tab, because phones pause background tabs. When it's done, close the panel and use SnipSound's player and download button.
+
+The phone version asks for the file each time and has no **Fill in only** button.
+
+> **Note:** Tested on an Android 15 emulator with Chrome 124, not on a real phone. Chrome on iPhone hasn't been tested.
+
 ### Files
 
 | File | Purpose |
@@ -35,6 +65,8 @@ The first run downloads SnipSound's voice model, about 105 MB. The browser norma
 | `kaiwa-picker.js` | The source code of the picker. |
 | `build.mjs` | Turns the source into the bookmarklet. |
 | `install.html` | Generated install page. Don't edit it by hand. |
+| `kaiwa-mobile.js` | The source code of the phone version. |
+| `build-mobile.mjs` | Minifies the phone version and updates the line in this README. |
 
 ## Dataset format
 
@@ -219,6 +251,18 @@ Then rebuild, and replace the old bookmark with the new button from `install.htm
 node build.mjs
 ```
 
+### 8. The phone version
+
+Chrome on Android keeps only the first 5,000 characters of an address pasted into a bookmark. The full picker is longer than that even when minified, so `kaiwa-mobile.js` is a separate, smaller script. It leaves out the remembered file, the minimise button and **Fill in only**.
+
+After changing it, run this to rebuild the line in this README. It uses [terser](https://terser.org), which `npx` downloads if needed, and stops if the result is too long:
+
+```bash
+node build-mobile.mjs
+```
+
+If you change the voices or the dataset rules, change them in both scripts.
+
 ### Why a bookmarklet
 
 | Option | Why it was or wasn't chosen |
@@ -249,3 +293,5 @@ node build.mjs
 | Generation did not start. | Look for a SnipSound message on the page, then press Generate again. |
 | Stopped after *n* of *m* lines. | Check your connection on the first run, then generate again. |
 | Nothing ticked | Tick at least one row. Rows with unfilled blanks start unticked. |
+| On a phone, SnipSound's page looks dimmed behind the panel | SnipSound is asking about an unfinished voiceover. Close the panel, answer the question, then open the picker again. |
+| On a phone, nothing happens | Start it from the address bar, not the Bookmarks list. If it still fails, edit the bookmark and check that the address starts with `javascript:` and ends with `()`. |
